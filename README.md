@@ -29,13 +29,6 @@ Evaluated on **$6,595$ held-out test reviews** using **GroupShuffleSplit on `rev
 | **Baseline (A)** | Random Forest (Depth 25) | 73.01% | 70.50% | 83.02% | 75.54% | 67.73% | 0.7856 | 0.8658 | 2.09s | 3.97 ms / 100 | 2.64 MB |
 | **Baseline (A)** | Multinomial Naive Bayes (Smoothed) | 72.86% | 58.18% | 72.10% | 97.67% | 21.03% | 0.8035 | 0.8838 | 1.60s | 3.32 ms / 100 | 1.80 MB |
 
-### Feature Ablation Impact (Pipeline A vs. Pipeline B)
-Direct comparison on identical test folds proves that adding stylometrics and VADER sentiment produces an empirical lift across every metric:
-- **Macro F1:** $+1.86\%$ lift ($74.06\% \rightarrow 75.92\%$)
-- **Accuracy:** $+1.56\%$ lift ($76.74\% \rightarrow 78.30\%$)
-- **Honest Review Recall:** $+3.47\%$ lift ($68.90\% \rightarrow 72.37\%$)
-- **ROC-AUC:** $+0.0253$ lift ($0.8186 \rightarrow 0.8439$)
-
 ---
 
 ## 2. Project Architecture & Pipeline Flow
