@@ -4,9 +4,9 @@
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.9.1-orange.svg)](https://scikit-learn.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.67.0-red.svg)](https://streamlit.io/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Tests Passing](https://img.shields.io/badge/Unit%20Tests-25%2F25%20Passing-brightgreen.svg)]()
 
-> **B.Tech CSE (Artificial Intelligence & Machine Learning) — Academic Project**  
+
+> **An Academic Project on Fake Review Detection by Tauqeer Rizvi**  
 > An explainable, leak-free, classical Natural Language Processing and Machine Learning system for detecting incentivized and fraudulent e-commerce reviews using multi-modal stylometric, sentiment, and n-gram representations.
 
 ---
@@ -94,10 +94,6 @@ flowchart TD
 - **Citation:** Salminen, J., et al. (2022). *Creating and detecting fake reviews of extreme-sentiment.* Springer Nature / Electronic Commerce Research.
 - **Scale:** $40,432$ reviews across 10 Amazon categories ($20,216$ CG [Computer Generated via GPT-2], $20,216$ OR [Original Human]).
 
-### Unlabeled Dataset: Stanford Amazon Fine Food Reviews
-- **Scale:** $568,454$ reviews.
-- **Integrity Notice:** Documented as having **zero deception labels**. Kept strictly as an out-of-domain unlabeled corpus for unsupervised sentiment testing; never used for supervised training.
-
 ---
 
 ## 4. Key Engineering Innovations & Methodologies
@@ -154,72 +150,8 @@ http://localhost:8501
 *(If Chrome does not open automatically, simply copy `http://localhost:8501` into Chrome's address bar).*
 
 ---
-
-## 6. Project Directory Architecture
-
-```
-mini project 2/
-├── app.py                             # Full-featured Streamlit Analytics Application
-├── app_original_baseline.py           # Historical baseline app (preserved for reproducibility)
-├── requirements.txt                   # Production package dependencies
-├── README.md                          # Academic and technical documentation
-├── .gitignore                         # Sanitized Git ignore rules (protects large files)
-│
-├── src/                               # Modular Python Source Package
-│   ├── __init__.py
-│   ├── data_loader.py                 # Unified 12-column schema ingestion & validators
-│   ├── preprocessing.py              # Text cleaning, contractions, negation preservation
-│   ├── feature_engineering.py        # FeatureUnion: Word/Char TF-IDF + Stylistics + VADER
-│   ├── sentiment_analysis.py          # NLTK VADER analyzer & scikit-learn transformer
-│   ├── evaluate.py                    # Multi-metric evaluator & latency benchmarking
-│   ├── train.py                       # Leak-free training, cross-validation, ablation runner
-│   ├── explainability.py              # XAI global log-odds & local word attributions
-│   └── cross_dataset.py               # Transfer evaluation on 40,432 Salminen reviews
-│
-├── tests/                             # Automated Unit Test Suite (25 Tests)
-│   ├── __init__.py
-│   ├── test_data_loader.py
-│   ├── test_preprocessing.py
-│   ├── test_sentiment_analysis.py
-│   ├── test_feature_engineering.py
-│   ├── test_model_pipeline.py
-│   └── test_explainability.py
-│
-├── models/                            # Serialized Model Artifacts
-│   ├── best_model_enhanced.joblib     # Enhanced Multi-Modal Classifier (1.15 MB)
-│   └── best_model.joblib              # Historical Baseline Classifier (2.44 MB)
-│
-├── results/
-│   ├── figures/                       # 13 High-Resolution Figures (300 DPI)
-│   │   ├── 01_class_distribution_comparison.png
-│   │   ├── 02_review_length_distribution.png
-│   │   ├── 03_review_length_boxplots.png
-│   │   ├── 04_rating_distribution_by_label.png
-│   │   ├── 05_top_words_genuine_vs_fake.png
-│   │   ├── 06_category_distribution_by_label.png
-│   │   ├── 07_linguistic_markers_comparison.png
-│   │   ├── 08_sentiment_distribution_by_class.png
-│   │   ├── 09_roc_pr_curves.png
-│   │   ├── 10_confusion_matrices_comparison.png
-│   │   ├── 11_threshold_tuning_curve.png
-│   │   ├── 12_top_feature_coefficients.png
-│   │   └── 13_cross_domain_category_performance.png
-│   └── metrics/                       # Raw Empirical Benchmark CSVs & JSONs
-│       ├── eda_summary.json
-│       ├── model_comparison_comprehensive.csv
-│       ├── feature_ablation_comparison.csv
-│       ├── threshold_tuning.csv
-│       ├── top_feature_coefficients.csv
-│       ├── cross_dataset_transfer.csv
-│       └── cross_dataset_category_performance.csv
-│
-├── notebooks/
-    ├── 01_comprehensive_eda.ipynb     # Step-by-step academic exploration notebook
-    └── EDA.ipynb                      # Historical EDA notebook (preserved)
-```
-
 ---
 
-## 7. License
+## 6. License
 
 This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
